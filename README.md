@@ -1,14 +1,47 @@
 # Customer Churn Prediction System
 
-Python machine-learning workflow for identifying customers likely to leave a business.
+A Python-based machine learning project that predicts which customers are likely to leave a business. The system uses customer data to train and evaluate classification models, helping businesses identify potential churn and support data-driven customer retention strategies.
 
-## Run
+## Features
+
+- Data preprocessing and missing-value handling
+- One-hot encoding for categorical features
+- Train-test split for model evaluation
+- Logistic Regression and Random Forest model training
+- Optional XGBoost evaluation when `xgboost` is installed
+- Model comparison and selection based on evaluation performance
+- Saving the best-performing model and evaluation metrics in the `artifacts/` directory
+- Synthetic sample data generation for demonstration when no dataset is provided
+
+## Tech Stack
+
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- XGBoost (optional)
+
+## Installation and Usage
+
+Install the required dependencies:
+
 ```bash
 pip install -r requirements.txt
+```
+
+Run the training pipeline with your dataset:
+
+```bash
 python train.py --data data/churn.csv --target Churn
 ```
-If no CSV is supplied, the script creates a clearly labeled synthetic sample dataset for demonstration. For real work, replace it with a properly licensed customer dataset and adjust `--target` / feature names.
 
-The pipeline performs missing-value handling, one-hot encoding, train/test split, Logistic Regression and Random Forest evaluation, and XGBoost evaluation when `xgboost` is installed. It saves the best model and metrics under `artifacts/`.
+If no CSV dataset is supplied, the script generates a clearly labeled synthetic dataset for demonstration purposes.
 
-**Note:** Synthetic/demo data does not establish real business performance.
+## Workflow
+
+1. Load the customer dataset.
+2. Handle missing values and preprocess the data.
+3. Encode categorical variables using one-hot encoding.
+4. Split the dataset into training and testing sets.
+5. Train and evaluate Logistic Regression and Random Forest models.
+6. Evaluate XGBoost if it
